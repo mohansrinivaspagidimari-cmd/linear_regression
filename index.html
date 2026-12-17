@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Regression - Data Science Blog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1edfa;
+    color: #302747;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #38245f, #8056b5);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #e7dcfa;
+    font-size: 17px;
+}
+
+nav {
+    background: #281a48;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d9bfff;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(65, 39, 100, 0.08);
+}
+
+h2 {
+    color: #7043a5;
+    border-left: 5px solid #a77bda;
+    padding-left: 12px;
+    margin-bottom: 17px;
+}
+
+h3 {
+    color: #8056b5;
+    margin: 20px 0 10px;
+}
+
+p {
+    margin-bottom: 14px;
+}
+
+ul, ol {
+    margin-left: 25px;
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.highlight {
+    background: #f0e9fc;
+    border-left: 4px solid #9262c4;
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 8px;
+}
+
+.formula {
+    background: #eee5fa;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #58358a;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+pre {
+    background: #281e3c;
+    color: #eee4ff;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 18px 0;
+    line-height: 1.6;
+}
+
+pre code {
+    color: inherit;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.step {
+    background: #eee7f9;
+    border: 1px solid #d8c7ef;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    color: #58358a;
+    font-weight: bold;
+}
+
+footer {
+    background: #281a48;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width: 650px) {
+    header h1 {
+        font-size: 29px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    section {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Linear Regression</h1>
+    <p>Understanding Predictive Modeling in Machine Learning</p>
+</header>
+
+<nav>
+    <a href="#intro">Introduction</a>
+    <a href="#types">Types</a>
+    <a href="#working">Working</a>
+    <a href="#python">Python</a>
+    <a href="#applications">Applications</a>
+    <a href="#conclusion">Conclusion</a>
+</nav>
+
+<div class="container">
+
+<section id="intro">
+    <h2>1. Introduction to Linear Regression</h2>
+
+    <p>
+        Linear Regression is one of the simplest and most widely used
+        supervised machine learning algorithms. It is used to understand
+        the relationship between an independent variable and a dependent
+        variable.
+    </p>
+
+    <p>
+        It predicts a continuous numerical value by finding the best-fit
+        straight line through the given data points.
+    </p>
+
+    <div class="highlight">
+        <b>Simple Definition:</b> Linear Regression is a machine learning
+        algorithm that predicts numerical values by identifying the
+        relationship between input and output variables.
+    </div>
+
+    <p>
+        Example: Predicting a student's exam score based on the number
+        of hours studied.
+    </p>
+</section>
+
+<section>
+    <h2>2. What is Regression in Machine Learning?</h2>
+
+    <p>
+        Regression is a type of supervised learning in which a model
+        learns from labelled data to predict continuous numerical values.
+    </p>
+
+    <h3>Examples:</h3>
+    <ul>
+        <li>Predicting house prices.</li>
+        <li>Estimating monthly sales.</li>
+        <li>Predicting temperature.</li>
+        <li>Estimating salary based on experience.</li>
+        <li>Forecasting product demand.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>3. Mathematical Equation of Linear Regression</h2>
+
+    <p>
+        Linear Regression uses a mathematical equation to represent
+        the relationship between input and output variables.
+    </p>
+
+    <div class="formula">
+        Y = mX + C
+    </div>
+
+    <h3>Where:</h3>
+    <ul>
+        <li><b>Y:</b> Predicted output or dependent variable.</li>
+        <li><b>X:</b> Input or independent variable.</li>
+        <li><b>m:</b> Slope or coefficient.</li>
+        <li><b>C:</b> Intercept or constant.</li>
+    </ul>
+
+    <div class="highlight">
+        Example: If the prediction equation is Y = 5X + 10,
+        and a student studies for 4 hours, the predicted score is
+        5 × 4 + 10 = 30.
+    </div>
+</section>
+
+<section id="types">
+    <h2>4. Types of Linear Regression</h2>
+
+    <h3>1. Simple Linear Regression</h3>
+    <p>
+        Simple Linear Regression uses one independent variable
+        to predict one dependent variable.
+    </p>
+    <p><b>Example:</b> Predicting salary using years of experience.</p>
+
+    <h3>2. Multiple Linear Regression</h3>
+    <p>
+        Multiple Linear Regression uses two or more independent
+        variables to predict one dependent variable.
+    </p>
+    <p>
+        <b>Example:</b> Predicting house prices using area, location,
+        number of bedrooms, and property age.
+    </p>
+</section>
+
+<section id="working">
+    <h2>5. How Does Linear Regression Work?</h2>
+
+    <p>
+        Linear Regression finds the best-fit line that minimizes
+        the difference between actual values and predicted values.
+    </p>
+
+    <div class="workflow">
+        <div class="step">1. Collect Data</div>
+        <div class="step">2. Prepare Data</div>
+        <div class="step">3. Train Model</div>
+        <div class="step">4. Find Best-Fit Line</div>
+        <div class="step">5. Make Predictions</div>
+    </div>
+
+    <h3>Step-by-Step Process</h3>
+
+    <ol>
+        <li>Collect a dataset containing input and output variables.</li>
+        <li>Clean and prepare the dataset.</li>
+        <li>Split the data into training and testing sets.</li>
+        <li>Train the Linear Regression model.</li>
+        <li>The algorithm calculates the best-fit line.</li>
+        <li>Use the trained model to predict new values.</li>
+        <li>Evaluate the model using suitable metrics.</li>
+    </ol>
+</section>
+
+<section>
+    <h2>6. Best-Fit Line and Least Squares Method</h2>
+
+    <p>
+        The best-fit line represents the relationship between
+        independent and dependent variables.
+    </p>
+
+    <p>
+        Linear Regression commonly uses the Ordinary Least Squares
+        method. It finds coefficients that minimize the sum of
+        squared differences between actual and predicted values.
+    </p>
+
+    <div class="formula">
+        Sum of Squared Errors = Σ (Actual − Predicted)²
+    </div>
+
+    <p>
+        These differences are called residuals. A smaller sum of
+        squared errors indicates a closer fit to the training data.
+    </p>
+</section>
+
+<section id="python">
+    <h2>7. Implementing Linear Regression Using Python</h2>
+
+    <p>
+        Python provides libraries such as NumPy, Pandas, Matplotlib,
+        and Scikit-learn for implementing Linear Regression.
+    </p>
+
+    <h3>Step 1: Install Libraries</h3>
+    <pre><code>pip install numpy pandas matplotlib scikit-learn</code></pre>
+
+    <h3>Step 2: Import Libraries</h3>
+    <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score</code></pre>
+
+    <h3>Step 3: Create Sample Dataset</h3>
+    <pre><code># Hours studied
+X = np.array([
+    [1], [2], [3], [4], [5],
+    [6], [7], [8], [9], [10]
+])
+
+# Exam scores
+y = np.array([
+    15, 20, 30, 35, 45,
+    50, 60, 65, 75, 85
+])</code></pre>
+
+    <h3>Step 4: Split Dataset</h3>
+    <pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)</code></pre>
+
+    <h3>Step 5: Train the Model</h3>
+    <pre><code>model = LinearRegression()
+
+model.fit(X_train, y_train)
+
+print("Slope:", model.coef_)
+print("Intercept:", model.intercept_)</code></pre>
+
+    <h3>Step 6: Make Predictions</h3>
+    <pre><code>y_pred = model.predict(X_test)
+
+print("Actual Values:", y_test)
+print("Predicted Values:", y_pred)</code></pre>
+
+    <h3>Step 7: Evaluate the Model</h3>
+    <pre><code>mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print("Mean Squared Error:", mse)
+print("R2 Score:", r2)</code></pre>
+
+    <h3>Step 8: Visualize the Regression Line</h3>
+    <pre><code>plt.scatter(X, y, color="blue",
+            label="Actual Data")
+
+plt.plot(X, model.predict(X),
+         color="red", label="Regression Line")
+
+plt.xlabel("Hours Studied")
+plt.ylabel("Exam Score")
+plt.title("Linear Regression")
+plt.legend()
+plt.show()</code></pre>
+
+    <div class="highlight">
+        <b>Expected Output:</b> The program predicts exam scores
+        from study hours and displays a scatter plot with a
+        fitted regression line. Exact evaluation values depend
+        on the train-test split.
+    </div>
+</section>
+
+<section>
+    <h2>8. Evaluation Metrics</h2>
+
+    <h3>1. Mean Absolute Error (MAE)</h3>
+    <p>
+        Measures the average absolute difference between actual
+        and predicted values.
+    </p>
+
+    <h3>2. Mean Squared Error (MSE)</h3>
+    <p>
+        Measures the average squared difference between actual
+        and predicted values.
+    </p>
+
+    <h3>3. Root Mean Squared Error (RMSE)</h3>
+    <p>
+        It is the square root of MSE and measures prediction error
+        in the same units as the target variable.
+    </p>
+
+    <h3>4. R-squared (R²)</h3>
+    <p>
+        Measures how much of the variation in the target variable
+        is explained by the model on the evaluated dataset.
+    </p>
+</section>
+
+<section>
+    <h2>9. Assumptions of Linear Regression</h2>
+
+    <ul>
+        <li><b>Linearity:</b> The relationship between predictors
+        and the target is linear in the model parameters.</li>
+
+        <li><b>Independence:</b> Errors should be independent.</li>
+
+        <li><b>Homoscedasticity:</b> Error variance should be
+        approximately constant.</li>
+
+        <li><b>Normality of Errors:</b> Errors should be approximately
+        normally distributed for certain statistical inferences.</li>
+
+        <li><b>Low Multicollinearity:</b> Predictors should not have
+        problematic levels of correlation with one another.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>10. Advantages of Linear Regression</h2>
+
+    <ul>
+        <li>Simple and easy to understand.</li>
+        <li>Easy to implement using Python.</li>
+        <li>Fast to train on many datasets.</li>
+        <li>Provides interpretable coefficients.</li>
+        <li>Useful as a baseline prediction model.</li>
+    </ul>
+
+    <h2>11. Limitations of Linear Regression</h2>
+
+    <ul>
+        <li>May not capture complex nonlinear relationships.</li>
+        <li>Sensitive to outliers.</li>
+        <li>Can be affected by multicollinearity.</li>
+        <li>Performance depends on data quality and assumptions.</li>
+        <li>May perform poorly when important relationships are nonlinear.</li>
+    </ul>
+</section>
+
+<section id="applications">
+    <h2>12. Real-World Applications</h2>
+
+    <ul>
+        <li><b>Real Estate:</b> Predicting property prices.</li>
+        <li><b>Finance:</b> Estimating financial trends.</li>
+        <li><b>Healthcare:</b> Predicting continuous health measurements.</li>
+        <li><b>Education:</b> Estimating student performance.</li>
+        <li><b>Business:</b> Forecasting sales and revenue.</li>
+        <li><b>Agriculture:</b> Estimating crop yield.</li>
+    </ul>
+</section>
+
+<section id="conclusion">
+    <h2>13. Conclusion</h2>
+
+    <p>
+        Linear Regression is an important supervised machine learning
+        algorithm used for predicting continuous numerical values.
+        It identifies relationships between variables and creates
+        a best-fit line for making predictions.
+    </p>
+
+    <p>
+        Learning Linear Regression provides a strong foundation
+        for understanding more advanced machine learning algorithms.
+        It is especially useful for students beginning their journey
+        in Data Science and Predictive Analytics.
+    </p>
+
+    <div class="highlight">
+        <b>Key Takeaway:</b> Linear Regression uses relationships
+        in historical data to predict numerical outcomes.
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 | Linear Regression - Data Science Blog</p>
+    <p>Learn • Analyze • Predict</p>
+</footer>
+
+</body>
+</html>
